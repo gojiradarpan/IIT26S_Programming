@@ -1,6 +1,6 @@
 def nameCount(filename):
     count = 0
-    file = open(filename)
+    file = open(filename, "r", encoding="UTF-8")
     while True:
         line = file.readline()
         if len(line) > 0:
@@ -14,7 +14,7 @@ def nameCount(filename):
 
 def shortestName(filename):
     shortest = None
-    file = open(filename)
+    file = open(filename, "r", encoding="UTF-8")
     while True:
         line = file.readline()
         if len(line) > 0:
@@ -27,9 +27,9 @@ def shortestName(filename):
     file.close()
     return shortest
 
-def longestName(filename):
+def longestName(filename):    
     longest = None
-    file = open(filename)
+    file = open(filename, "r", encoding="UTF-8")
     while True:
         line = file.readline()
         if len(line) > 0:
@@ -42,10 +42,10 @@ def longestName(filename):
     file.close()
     return longest
 
-def averageName(filename):
+def averageName(filename):          #this function could do both name count and average name but i have decided to make functions for all 4
     totalChar = 0
     count = 0
-    file = open(filename, "r")
+    file = open(filename, "r", encoding="UTF-8")
     while True:
         line = file.readline()
         if len(line) > 0:
@@ -72,13 +72,13 @@ def main():
     print(f"Name count - {count}")
 
     shortest = shortestName(filename)
-    print(f"Shortest name - {shortest}")
+    print(f"Shortest name - {shortest} chars")
 
     longest = longestName(filename)
-    print(f"Longest name - {longest}")
+    print(f"Longest name - {longest} chars")
 
     average = averageName(filename)
-    print("Average name - {:.2f}".format(average))
+    print("Average name - {:.2f} chars".format(average))
     print("#### REPORT END ####")
     print("Program ending.")
 
