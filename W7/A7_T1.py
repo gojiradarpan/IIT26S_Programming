@@ -1,7 +1,6 @@
-def showPositiveIntegers():
+def collectInteger() -> list[int]:
     print("Collect positive integers.")
     Integers = []
-    count = 0
     while True:
         integer = int(input("Insert positive integer(negative stops): "))
         if integer < 0:
@@ -9,21 +8,22 @@ def showPositiveIntegers():
             break
         else:
             Integers.append(integer)
-            count += 1
-    if count == 0:
-        print("No integers to display.")
-    else:
-        print(f"Displaying {count} integers:")
-        index = 0
-        ordinal = 1
-        for integer in Integers:
-            print(f"- Index {index} => Ordinal {ordinal} => Integer {integer}")
-            index += 1
-            ordinal += 1
+    return Integers
 
-def main():
+def displayInteger(Integers: list[int]) -> None:
+    if len(Integers) == 0:
+            print("No integers to display.")
+    else:
+        print(f"Displaying {len(Integers)} integers:")
+        index = 0
+        for integer in Integers:
+            print(f"- Index {index} => Ordinal {index+1} => Integer {integer}")
+            index += 1
+
+def main() -> None:
     print("Program starting.")
-    showPositiveIntegers()
+    Integers = collectInteger()
+    displayInteger(Integers)
     print("Program ending.")
 
 main()
