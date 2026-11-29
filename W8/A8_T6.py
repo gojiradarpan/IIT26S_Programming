@@ -32,9 +32,8 @@ def main() -> None:
             print("Unknown option!")
         print()
 
-    # 3. Cleanup
     print("Program ending.")
     return None
 
-
-main()
+if __name__ == "__main__":
+    main()
