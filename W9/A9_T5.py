@@ -32,6 +32,9 @@ def show_rgb_details(Value):
         print(f"- {COLORS[i].capitalize()} {value}")
         i+=1
     print(f"- Hex #{Value[0]:02x}{Value[1]:02x}{Value[2]:02x}")
+    print(f"- R-byte(base-2): {Value[0]:08b}")
+    print(f"- G-byte(base-2): {Value[1]:08b}")
+    print(f"- B-byte(base-2): {Value[2]:08b}")
 
 def main():
     print("Program starting.")
