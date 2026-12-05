@@ -1,3 +1,5 @@
+import sys
+
 def show_options():
     print("Options:")
     print("1 - Insert line")
@@ -19,18 +21,23 @@ def ask_user():
                 break
             elif choice == "1":
                 text = input("Insert text: ")
-                Text.append(text)
+                Text.append(text + "\n")
             elif choice == "2":
                 saveLines(Text)
             else:
-                print("Unknown options.")
+                print("Unknown option.")
     except KeyboardInterrupt:
-        print("^CKeyboard interrupt and unsaved progress!")
-        save_file = input("Save before quit(y/n)?: ")
-        if save_file == "y":
-            saveLines(Text)
+        if len(Text) == 0:
+            print("Closing suddenly.")
+            print("Program ending.")
+            sys.exit()
         else:
-            pass
+            print("Keyboard interrupt and unsaved progress!")
+            save_file = input("Save before quit(y/n)?: ")
+            if save_file == "y":
+                saveLines(Text)
+            else:
+                pass
 
 
 def main():
@@ -38,4 +45,5 @@ def main():
     ask_user()
     print("Program ending.")
 
-main()
+if __name__ == "__main__":
+    main()
