@@ -17,6 +17,7 @@ Each folder holds one week's assignment, with seven tasks per week (`A<week>_T<t
 | 7 | [W7](W7) | Lists, CSV data, random numbers |
 | 8 | [W8](W8) | Own modules and libraries, drawing SVG images with `svgwrite` |
 | 9 | [W9](W9) | Error handling with `try` / `except`, command-line arguments with `sys` |
+| 10 | [W10](W10) | Sorting algorithms (bubble sort, merge sort, quick sort), recursion, timing sort speeds, 2D lists (Minesweeper) |
 
 ## ▶️ How to run
 
